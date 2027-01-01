@@ -38,18 +38,18 @@ jobs:
 
       - name: Run daily attendance + proker presensi
         env:
-          SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
-          SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
-          USERNAMES: ${{ secrets.USERNAMES }}
-          QR_CODE_VALUE: ${{ secrets.QR_CODE_VALUE }}
-          KKN_LOCATION_LATITUDE: ${{ secrets.KKN_LOCATION_LATITUDE }}
-          KKN_LOCATION_LONGITUDE: ${{ secrets.KKN_LOCATION_LONGITUDE }}
-          KKN_LOCATION_RADIUS_METERS: ${{ secrets.KKN_LOCATION_RADIUS_METERS }}
-          SIMASTER_CREDENTIALS: ${{ secrets.SIMASTER_CREDENTIALS }}
-          IDEMPOTENT: "true"
-          THROTTLE: "true"
-          SHUFFLE: "true"
-          MAX_RETRIES: "3"
+        SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
+        SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
+        USERNAMES: ${{ secrets.USERNAMES }}
+        QR_CODE_VALUE: ${{ secrets.QR_CODE_VALUE }}
+        KKN_LOCATION_LATITUDE: ${{ secrets.KKN_LOCATION_LATITUDE }}
+        KKN_LOCATION_LONGITUDE: ${{ secrets.KKN_LOCATION_LONGITUDE }}
+        KKN_LOCATION_RADIUS_METERS: ${{ secrets.KKN_LOCATION_RADIUS_METERS }}
+        SIMASTER_CREDENTIALS: ${{ secrets.SIMASTER_CREDENTIALS }}
+        IDEMPOTENT: "true"
+        THROTTLE: "true"
+        SHUFFLE: "true"
+        MAX_RETRIES: "3"
         run: uv run python src/main.py -s --headless --verify
 
       - name: Upload reports
