@@ -8,9 +8,8 @@ on:
     - cron: "0 3 * * *"
     # 23:00 WIB = 16:05 UTC
     - cron: "5 16 * * *"
-    # 14:00 WIB = 07:00 UTC 
+    # 14:00 WIB = 07:00 UTC
     - cron: "0 7 * * *"
-    
   workflow_dispatch:
 
 jobs:
@@ -38,18 +37,18 @@ jobs:
 
       - name: Run daily attendance
         env:
-        SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
-        SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
-        USERNAMES: ${{ secrets.USERNAMES }}
-        QR_CODE_VALUE: ${{ secrets.QR_CODE_VALUE }}
-        KKN_LOCATION_LATITUDE: ${{ secrets.KKN_LOCATION_LATITUDE }}
-        KKN_LOCATION_LONGITUDE: ${{ secrets.KKN_LOCATION_LONGITUDE }}
-        KKN_LOCATION_RADIUS_METERS: ${{ secrets.KKN_LOCATION_RADIUS_METERS }}
-        SIMASTER_CREDENTIALS: ${{ secrets.SIMASTER_CREDENTIALS }}
-        IDEMPOTENT: "true"
-        THROTTLE: "true"
-        SHUFFLE: "true"
-        MAX_RETRIES: "3"
+          SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
+          SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
+          USERNAMES: ${{ secrets.USERNAMES }}
+          QR_CODE_VALUE: ${{ secrets.QR_CODE_VALUE }}
+          KKN_LOCATION_LATITUDE: ${{ secrets.KKN_LOCATION_LATITUDE }}
+          KKN_LOCATION_LONGITUDE: ${{ secrets.KKN_LOCATION_LONGITUDE }}
+          KKN_LOCATION_RADIUS_METERS: ${{ secrets.KKN_LOCATION_RADIUS_METERS }}
+          SIMASTER_CREDENTIALS: ${{ secrets.SIMASTER_CREDENTIALS }}
+          IDEMPOTENT: "true"
+          THROTTLE: "true"
+          SHUFFLE: "true"
+          MAX_RETRIES: "3"
         run: uv run python src/main.py -s --headless --verify
 
       - name: Upload reports
@@ -69,4 +68,3 @@ jobs:
           path: logs/
           retention-days: 7
           if-no-files-found: warn
-
