@@ -8,8 +8,9 @@ on:
     - cron: "0 3 * * *"
     # 23:00 WIB = 16:05 UTC
     - cron: "5 16 * * *"
-    # 14:00 WIB = 07:00 UTC
+    # 14:00 WIB = 07:00 UTC 
     - cron: "0 7 * * *"
+    
   workflow_dispatch:
 
 jobs:
@@ -35,7 +36,7 @@ jobs:
         run: |
           printf '%s' "${{ vars.LOCATIONS_YAML }}" > locations.yaml
 
-      - name: Run daily attendance
+      - name: Run daily attendance + proker presensi
         env:
           SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
           SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
@@ -49,7 +50,7 @@ jobs:
           THROTTLE: "true"
           SHUFFLE: "true"
           MAX_RETRIES: "3"
-        run: uv run python src/main.py -s --headless --verify
+        run: uv run python src/main.py -s --headless --verify --proker_presensi
 
       - name: Upload reports
         if: always()
