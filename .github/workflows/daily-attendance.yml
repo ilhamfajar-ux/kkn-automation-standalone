@@ -36,7 +36,7 @@ jobs:
         run: |
           printf '%s' "${{ vars.LOCATIONS_YAML }}" > locations.yaml
 
-      - name: Run daily attendance + proker presensi
+      - name: Run daily attendance
         env:
         SIMASTER_USERNAME: ${{ secrets.SIMASTER_USERNAME }}
         SIMASTER_PASSWORD: ${{ secrets.SIMASTER_PASSWORD }}
