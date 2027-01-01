@@ -1,11 +1,11 @@
 locations:
   desa_a:
-    qr_value: 102322
-    latitude: -7.6730434
-    longitude: 110.3921122
-    radius: 50
+    qr_value: 102392
+    latitude: -7.7527574
+    longitude: 110.1919876
+    radius: 200
 
 user_locations:
-  nugrohoadisusanto: desa_a
+  ilhamfajarpranaja: Krikil
 
-default_location: desa_a
+default_location: Krikil
